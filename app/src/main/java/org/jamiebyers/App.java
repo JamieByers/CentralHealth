@@ -7,14 +7,15 @@ import java.net.http.HttpClient;
 
 public class App {
     public static void main(String[] args) {
-        HttpClient client = HttpClient.newBuilder().build();
+        // HttpClient client = HttpClient.newBuilder().build();
 
-        GarminClient garminClient = new GarminClient(client);
+        // GymGroupClient ggc = new GymGroupClient(client);
+
         try {
-            garminClient.debug();
+            API api = new API();
         } catch (Exception e) {
-            System.err.println("Error collecting data: " + e.getMessage());
             e.printStackTrace();
         }
+
     }
 }
