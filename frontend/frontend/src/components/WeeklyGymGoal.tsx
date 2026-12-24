@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getData } from '../api'
+import { getWeeklyGymGoal } from '../api'
 import { startOfWeek, endOfWeek, parseISO, isWithinInterval } from 'date-fns'
 import RadialChart from './RadialChart'
 
@@ -10,22 +10,7 @@ export default function WeeklyGymGoal({ settings }) {
     useEffect(() => {
         async function fetch() {
             try {
-                const data = await getData("checkIns")
-                const checkIns = data.checkIns
-
-                const today = new Date()
-                const weekStart = startOfWeek(today, { weekStartsOn: 1 })
-                const weekEnd = endOfWeek(today, { weekStartsOn: 1 })
-
-                const weeklyCheckIns = checkIns.filter(checkIn => {
-                    const checkInDate = parseISO(checkIn.checkInDate)
-
-                    return isWithinInterval(checkInDate, {
-                        start: weekStart,
-                        end: weekEnd
-                    })
-                })
-
+                const weeklyCheckIns = await getWeeklyGymGoal()
                 setWeeklyCheckIns(weeklyCheckIns.length)
 
             } catch (error) {

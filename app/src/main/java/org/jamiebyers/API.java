@@ -6,10 +6,12 @@ import com.sun.net.httpserver.HttpExchange;
 import java.net.http.HttpClient;
 import java.net.InetSocketAddress;
 import org.jamiebyers.GarminInfoClasses.*;
+import java.util.Map;
 
 public class API {
     HttpServer server;
     HttpClient httpClient = HttpClient.newBuilder().build();
+    Database db = new Database();
 
     ObjectMapper mapper = new ObjectMapper();
 
@@ -22,25 +24,30 @@ public class API {
 
     public API() throws Exception {
         this.server = HttpServer.create(new InetSocketAddress(8080), 0);
-        this.garminClient = new GarminClient(httpClient);
-        this.gymGroupClient = new GymGroupClient(httpClient);
+
+        this.garminClient = new GarminClient(httpClient, db);
+        this.gymGroupClient = new GymGroupClient(httpClient, db);
 
         this.handleSettings();
 
         this.initialise();
         this.server.start();
+
     }
 
+
     private void initialise() {
-        setupGarminConext();
-        setupGymGroupContext();
+        // setupGarminConext();
+        // setupGymGroupContext();
+
+        StravaClient sc = new StravaClient(httpClient, db);
 
         createOkResponseContext("/api/settings", settings);
     }
 
     private void setupGymGroupContext() {
         try {
-            createOkResponseContext("/api/checkIns", gymGroupClient.getCheckInHistory() );
+            createOkResponseContext("/api/checkIns", gymGroupClient.getCheckInHistory());
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -57,6 +64,14 @@ public class API {
         }
 
         createOkResponseContext("/api/garmin/todaySleep", garminClient.getTodaySleep());
+        createOkResponseContext("/api/garmin/heartRate", garminClient.getHeartRate());
+        createOkResponseContext("/api/garmin/hrv", garminClient.getHRV());
+
+        try {
+            createOkResponseContext("/api/garmin/heartRateZones", garminClient.getHeartRateZones());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private void createOkResponseContext(String endpoint, Object data) {

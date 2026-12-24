@@ -4,7 +4,10 @@ import SleepTimeWidget from './components/SleepTimeWidget'
 import SleepScoreWidget from './components/SleepScoreWidget'
 import SleepStageBarChart from './components/SleepStageBarChart'
 import WeeklyGymGoal from "./components/WeeklyGymGoal.tsx"
+import MonthlyGymVisits from "./components/MonthlyGymVisits.tsx"
+import HeartRateToday from "./components/HeartRateToday.tsx"
 import Settings from "./Settings.ts"
+import Navbar from './components/Navbar.tsx'
 import { useState, useEffect } from "react"
 
 function App() {
@@ -33,6 +36,9 @@ function App() {
             <SleepStageBarChart />
 
             <WeeklyGymGoal settings={settings} />
+            <MonthlyGymVisits settings={settings} />
+            <HeartRateToday />
+
 
         </section>
     </>

@@ -23,6 +23,7 @@ dependencies {
     implementation(libs.guava)
     implementation("io.github.cdimascio:dotenv-java:3.2.0")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.19.2")
+    implementation("org.postgresql:postgresql:42.7.8")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.

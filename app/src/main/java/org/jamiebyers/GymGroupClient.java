@@ -17,6 +17,7 @@ import org.jamiebyers.GymGroupInfoClasses.CheckInHistory;
 
 public class GymGroupClient implements ClientMethods {
     HttpClient httpClient;
+    Database db;
 
     private String USERNAME;
     private String PIN;
@@ -30,8 +31,9 @@ public class GymGroupClient implements ClientMethods {
     String today = ClientMethods.super.getTodaysDataISO();
     String oneYearAgo = ClientMethods.super.getOneYearAgoISO();
 
-    public GymGroupClient(HttpClient httpClient) {
+    public GymGroupClient(HttpClient httpClient, Database db) {
         this.httpClient = httpClient;
+        this.db = db;
 
         try {
             logInToAPI();
@@ -58,21 +60,13 @@ public class GymGroupClient implements ClientMethods {
 
         HttpResponse<?> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
-        System.out.println(response);
-        System.out.println(response.body());
-
         return response.body().toString();
-
 
     }
 
     private void getUsernameAndPin() {
-        Dotenv dotenv = Dotenv.load();
-        this.USERNAME = dotenv.get("USERNAME");
-        this.PIN = dotenv.get("PIN");
-
-        System.out.println(USERNAME);
-        System.out.println(PIN);
+        this.USERNAME = db.getUser("JamieByers").gym_username();
+        this.PIN = db.getUser("JamieByers").gym_pin();
     }
 
     private void logInToAPI() throws Exception {
@@ -109,7 +103,6 @@ public class GymGroupClient implements ClientMethods {
         this.uuid = json.get("uuid").asText();
 
 
-        System.out.println(uuid);
     }
 
     public CheckInHistory getCheckInHistory() throws Exception {
